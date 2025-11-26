@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Gráficos de Ventas</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Generador de Gráficos de Ventas RR</h1>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="main-content">
+            <section class="form-section">
+                <h2>Configuración del Gráfico</h2>
+                
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('predefined')">Datos Predefinidos</div>
+                    <div class="tab" onclick="switchTab('custom')">Datos Personalizados</div>
+                </div>
+                
+                <div id="predefined" class="tab-content active">
+                    <div class="form-group">
+                        <label for="dataSet">Conjunto de Datos:</label>
+                        <select id="dataSet" onchange="updatePredefinedData()">
+                            <option value="monthly">Ventas Mensuales 2023</option>
+                            <option value="quarterly">Ventas Trimestrales</option>
+                            <option value="product">Ventas por Producto</option>
+                            <option value="region">Ventas por Región</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="custom" class="tab-content">
+                    <div class="form-group">
+                        <label for="chartType">Tipo de Gráfico:</label>
+                        <select id="chartType">
+                            <option value="bar">Barras</option>
+                            <option value="line">Líneas</option>
+                            <option value="pie">Circular</option>
+                            <option value="doughnut">Donut</option>
+                            <option value="radar">Radar</option>
+                            <option value="polarArea">Área Polar</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Etiquetas (separadas por coma):</label>
+                        <input type="text" id="labels" placeholder="Ej: Enero, Febrero, Marzo">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Valores (separados por coma):</label>
+                        <input type="text" id="values" placeholder="Ej: 120, 190, 300">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Nombre del Conjunto de Datos:</label>
+                        <input type="text" id="datasetName" placeholder="Ej: Ventas 2023">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="chartColor">Color Principal:</label>
+                    <input type="color" id="chartColor" value="#3498db">
+                </div>
+                
+                <button onclick="generateChart()">Generar Gráfico</button>
+                
+                <div id="notification" class="notification"></div>
+            </section>
+            
+            <section class="chart-section">
+                <h2>Visualización de Datos</h2>
+                
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalValue">0</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avgValue">0</div>
+                        <div class="stat-label">Promedio</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="maxValue">0</div>
+                        <div class="stat-label">Máximo</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="minValue">0</div>
+                        <div class="stat-label">Mínimo</div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
